@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Моя шайтонча ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:flex;
+ align-items:center;justify-content:center;
+ padding:20px;font-family:Georgia,serif;
+ color:white;text-align:center;overflow:hidden;
+ background:linear-gradient(145deg,#160711,#65132f,#210b20);
+}
+.card{
+ width:100%;max-width:430px;padding:35px 24px;
+ border:1px solid #ffffff35;border-radius:25px;
+ background:#ffffff12;backdrop-filter:blur(10px);
+ box-shadow:0 15px 50px #0008;
+}
+.heart{font-size:55px;animation:pulse 1.3s infinite}
+h1{color:#ffb4cc;font-size:34px}
+p{font-size:18px;line-height:1.7}
+button{
+ padding:15px 25px;border:0;border-radius:30px;
+ background:#ffb4cc;color:#421326;
+ font-size:17px;font-weight:bold;cursor:pointer;
+}
+#message{display:none;margin-top:22px}
+@keyframes pulse{
+ 50%{transform:scale(1.2)}
+}
+.floating{
+ position:fixed;bottom:-30px;
+ animation:rise 7s linear infinite;
+ opacity:.7;pointer-events:none;
+}
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(25deg);opacity:0}
+}
+</style>
+</head>
+<body>
+<div class="card">
+ <div class="heart">❤️</div>
+ <h1>Моя шайтонча</h1>
+ <p>У меня есть кое-что, что я давно хотел тебе сказать...</p>
+ <button onclick="openHeart()">Открыть моё сердце ❤️</button>
+ <div id="message">
+  <p>
+   Я не искал идеальную девушку.
+   Я хотел именно тебя.
+  </p>
+  <p>
+   Возможно, я ошибался, иногда не находил нужных слов.
+   Но мои чувства к тебе были искренними.
+  </p>
+  <p>
+   Я не хочу заставлять тебя возвращаться.
+   Просто хочу, чтобы ты знала:
+   ты оставила особенный след в моём сердце.
+  </p>
+  <p><b>Я всё ещё люблю тебя. ❤️</b></p>
+  <p>Если однажды ты захочешь поговорить,
+  я буду готов тебя выслушать.</p>
+ </div>
+</div>
+<script>
+function openHeart(){
+ document.getElementById("message").style.display="block";
+}
+for(let i=0;i<15;i++){
+ let h=document.createElement("div");
+ h.className="floating";
+ h.textContent="❤️";
+ h.style.left=Math.random()*100+"%";
+ h.style.animationDelay=Math.random()*7+"s";
+ h.style.fontSize=(15+Math.random()*20)+"px";
+ document.body.appendChild(h);
+}
+</script>
+</body>
+</html>
